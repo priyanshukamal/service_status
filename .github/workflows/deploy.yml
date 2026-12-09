@@ -27,6 +27,7 @@ jobs:
       - name: Validate Website
         run: |
           test -f index.html
+          grep -q 'id="incident-form"' index.html
  
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
