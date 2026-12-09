@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Service Status Dashboard</title>
 
@@ -85,6 +87,7 @@
             </div>
 
             <div class="table-container">
+
                 <table>
 
                     <thead>
@@ -99,6 +102,7 @@
                     </tbody>
 
                 </table>
+
             </div>
 
             <p id="empty-message" hidden>
@@ -111,6 +115,8 @@
         <section class="incident-section">
 
             <h2>Report an Incident</h2>
+
+            <!-- INTENTIONAL ERROR FOR PIPELINE FAILURE -->
 
             <form id="incident-preview" novalidate>
 
@@ -151,8 +157,7 @@
                     id="incident-summary"
                     rows="4"
                     placeholder="Describe the incident..."
-                    aria-describedby="summary-error">
-                </textarea>
+                    aria-describedby="summary-error"></textarea>
 
                 <p class="error"
                    id="summary-error"
