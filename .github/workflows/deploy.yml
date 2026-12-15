@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 permissions:
@@ -32,13 +33,15 @@ jobs:
           grep -q 'id="incident-form"' "$SITE_DIR/index.html"
 
       - name: Validate JavaScript
-        run: node --check "$SITE_DIR/app.js"
+        run: |
+          node --check "$SITE_DIR/app.js"
 
       - name: Upload Website Artifact
         uses: actions/upload-artifact@v4
         with:
           name: website
           path: site/
+          if-no-files-found: error
 
   deploy:
     needs: validate
@@ -63,7 +66,7 @@ jobs:
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload Pages Artifact
+      - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: site/
