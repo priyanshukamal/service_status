@@ -1,42 +1,73 @@
 name: CI CD Pipeline
- 
+
 on:
   push:
     branches:
       - main
- 
   workflow_dispatch:
- 
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
- 
+
+env:
+  SITE_DIR: site
+
 jobs:
-  deploy:
+  validate:
     runs-on: ubuntu-latest
- 
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Validate Website Files
+        run: |
+          test -f "$SITE_DIR/index.html"
+          test -f "$SITE_DIR/styles.css"
+          test -f "$SITE_DIR/app.js"
+
+      - name: Validate HTML
+        run: |
+          grep -qi '<h1' "$SITE_DIR/index.html"
+          grep -q 'id="incident-form"' "$SITE_DIR/index.html"
+
+      - name: Validate JavaScript
+        run: node --check "$SITE_DIR/app.js"
+
+      - name: Upload Website Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: site/
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
- 
+
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v6
- 
-      - name: Validate Website
-        run: |
-          test -f index.html
-          grep -q 'id="incident-form"' index.html
- 
+      - name: Download Website Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: site/
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
- 
-      - name: Upload Website
+
+      - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
- 
+          path: site/
+
       - name: Deploy Website
         id: deployment
         uses: actions/deploy-pages@v4
